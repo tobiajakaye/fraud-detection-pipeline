@@ -5,7 +5,7 @@ Detects fraudulent transactions in PaySim, a Kaggle dataset of 6M+ simulated ban
 Data: Kaggle, "Synthetic Financial Datasets For Fraud Detection"
 
 ## Approach
-- **SQL feature engineering (DuckDB):** balance-mismatch features, emptied-account flags, hour of day, and destination-account history built from prior rows only, so no future information leaks in. Modeled the TRANSFER and CASH_OUT types, the only types where fraud occurs (~2.8M rows).
+- **SQL feature engineering :** balance-mismatch features, emptied-account flags, hour of day, and destination-account history built from prior rows only, so no future information leaks in. Modeled the TRANSFER and CASH_OUT types, the only types where fraud occurs (~2.8M rows).
 - **Models:** L2-regularized logistic regression (class-weighted) vs. gradient boosting (class-weighted).
 - **Evaluation:** time-based 60/20/20 train/validation/test split, 5-fold cross-validation on the training window, and F1 / precision-recall instead of accuracy.
 - **Threshold:** chosen on the validation set by dollar cost. A missed fraud costs the transaction amount, and each false alert costs $100 of analyst time (an assumption, easy to change in `train.py`).
